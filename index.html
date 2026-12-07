@@ -229,6 +229,79 @@ nav.tabs a.on{color:var(--teal);font-weight:700}
 /* ---------- الطباعة (PDF) ---------- */
 #print{display:none}
 @page{size:A4;margin:16mm 16mm 18mm}
+
+/* ---------- ليلة الجولات ---------- */
+.rchip{background:var(--gold-s);color:#8a6418}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.track .seg{display:flex;flex-direction:column;gap:1px;color:var(--ink);background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:8px 8px 7px;line-height:1.35}
+.track .bars{display:flex;height:6px;border-radius:9px;overflow:hidden;margin-bottom:6px}
+.track .bars .a,.trk-key .a{background:var(--teal);flex:2}
+.track .bars .b,.trk-key .b{background:var(--gold-l);flex:1}
+.track b{font-size:17px;color:var(--teal)}
+.track small{font-size:11.5px;font-weight:600}
+.track em{font-style:normal;font-size:11px;color:var(--muted)}
+.trk-key{display:flex;gap:14px;margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.trk-key span{display:flex;align-items:center;gap:5px}.trk-key i{display:inline-block;width:14px;height:6px;border-radius:4px}
+.rnd{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:18px 0 0;overflow:hidden;scroll-margin-top:90px}
+.rh{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,#0e5a63,#0b3f45);color:#fff;padding:12px 16px}
+.rn{width:52px;height:52px;border-radius:16px;background:rgba(233,194,122,.16);border:1px solid rgba(233,194,122,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;flex:none}
+.rn small{font-size:9.5px;color:var(--gold-l)}.rn b{font-size:24px;color:var(--gold-l);margin-top:2px}
+.rk{font-size:12px;color:#cfe0e1}.rh h4{font-size:18px;line-height:1.5}
+.rbody{padding:14px 16px 16px}
+.lb{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:2px}
+.case p,.ask p{white-space:pre-line;font-size:15.5px;line-height:1.95}
+.ask{margin-top:10px}.ask p{font-weight:600;color:#10292b}
+.tryme{font-size:12.5px;color:var(--ink2);margin-top:12px}
+.opts{display:grid;gap:7px;margin-top:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:start;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;background:#fff;line-height:1.8;font-size:14.5px;transition:.2s}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--teal-s);color:var(--teal);font-size:15px;line-height:1}
+.opts:not(.done) .opt:hover{border-color:var(--teal)}
+.opt.right{border-color:var(--teal);background:var(--teal-s)}.opt.right b{background:var(--teal);color:#fff}
+.opt.wrong{border-color:#d99a8a;background:#fdeee9}.opt.wrong b{background:#a04a35;color:#fff}
+.opts.done .opt:not(.right):not(.wrong){opacity:.55}
+.quizmsg{font-size:13px;font-weight:600;margin-top:6px;min-height:0}.quizmsg.ok{color:var(--teal)}.quizmsg.no{color:#a04a35}
+.req{display:flex;gap:8px;align-items:baseline;margin-top:12px;background:var(--gold-s);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.8}
+.req b{color:#8a6418;flex:none}
+.dec{margin:8px 0 0;padding-inline-start:0;list-style:none;counter-reset:d}
+.dec li{counter-increment:d;position:relative;padding-inline-start:32px;margin:5px 0;font-size:14.5px}
+.dec li::before{content:counter(d,arabic-indic);position:absolute;inset-inline-start:0;top:3px;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--gold);color:#8a6418;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
+.phase{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.phase::after{content:"";flex:1;height:1px;background:var(--line)}
+.phase .pi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1;flex:none}
+.pi.a{background:var(--teal);color:#fff}.pi.b{background:var(--gold-l);color:#5b4210}
+.phase b{display:block;font-size:14.5px;line-height:1.3}.phase small{font-size:12px;color:var(--ink2)}
+.tally{background:#faf8f3;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.tally .tl{font-size:12px;color:var(--ink2);margin-bottom:4px}
+.tally .tr{display:flex;align-items:center;gap:8px;margin:3px 0}
+.tally .tr b{width:20px;text-align:center;color:var(--ink2)}.tally .tr em{font-style:normal;font-size:13px;width:18px;text-align:center}
+.tally .bar{flex:1;height:9px;border-radius:9px;background:#eee8dc;overflow:hidden}.tally .bar i{display:block;height:100%;background:#b9c6c6;border-radius:9px}
+.tally .ok .bar i{background:var(--teal)}.tally .ok b{color:var(--teal)}
+.pick{display:inline-block;margin-top:4px;font-size:12px;background:#fff;border:1px solid var(--teal);color:var(--teal);border-radius:99px;padding:0 9px;font-weight:600}
+.nod{margin-top:6px;font-size:12.5px;color:#8a6418;background:var(--gold-s);border-radius:8px;padding:2px 10px;width:fit-content}
+.cheer{margin:10px 0;text-align:center;font-size:13.5px;color:#8a6418}.cheer b{font-weight:700}.cheer em{font-style:normal;color:var(--muted);font-size:12px}
+.pause{margin:10px 0;font-size:13px;color:var(--ink2);text-align:center;border:1px dashed var(--line);border-radius:12px;padding:6px 10px}
+.verdict{border:2px solid var(--teal);border-radius:18px;padding:14px 16px;background:#fff}
+.vk{display:flex;align-items:center;gap:10px}.vk span{font-size:13px;font-weight:700;color:var(--teal)}
+.vk b{width:38px;height:38px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1}
+.vh{font-weight:700;color:var(--teal);font-size:15px}
+.vt{margin-top:8px;font-size:15.5px;line-height:1.95;font-weight:600;color:#10292b}
+.vlist{margin-top:6px;padding:0;list-style:none}.vlist li{position:relative;padding-inline-start:20px;margin:4px 0;font-size:14.5px;line-height:1.85}
+.vlist li::before{content:"";position:absolute;inset-inline-start:3px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.roles div{background:var(--teal-s);border-radius:12px;padding:8px 10px;line-height:1.6}.roles b{display:block;color:var(--teal);font-size:13.5px}.roles span{font-size:13px}
+.vp{margin-top:10px}.vp b{font-size:13px;color:var(--gold)}.vp p{white-space:pre-line;font-size:14.5px;line-height:1.9}
+.elems{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.elems span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:2px 10px;font-size:13px;background:#faf8f3}
+.elems i{font-style:normal;color:var(--teal);font-weight:700}
+.rule{margin-top:12px;background:linear-gradient(160deg,#0e5a63,#0b3f45);color:#fff;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:700;line-height:1.8}
+.rule small{display:block;font-size:11.5px;color:var(--gold-l);font-weight:700}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder .st{display:flex;align-items:center;gap:10px;margin-inline-start:calc(var(--i)*16px);background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:14px;padding:9px 12px}
+.ladder .st span{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;line-height:1}
+.ladder .st p{font-weight:600;font-size:14.5px;line-height:1.75}
+.thx{margin-top:10px;text-align:center;font-size:14px;color:#8a6418}
+@media (max-width:520px){.track{grid-template-columns:repeat(2,1fr)}.roles{grid-template-columns:1fr}.ladder .st{margin-inline-start:calc(var(--i)*8px)}}
+@media print{.phase,.req,.cheer{break-after:avoid}.rnd,.verdict,.tally,.ladder .st{break-inside:avoid}.rnd{break-inside:auto}.rh{break-after:avoid}.rh,.rule,.track .bars .a,.pi.a,.vk b,.ladder .st span,.opt.right b{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tryme,.quizmsg{display:none}}
 @media print{
   body{background:#fff;font-size:11pt}
   .hdr,nav.tabs,main,.toast{display:none!important}
@@ -1620,6 +1693,352 @@ const SESSIONS = [
     "عند الاشتباه أحِل للتحقيق، ولا تحكم قبل اكتمال الإثبات."
   ],
   "reflect": "إذا كان قريبي قدّم أفضل عرض فعلًا، فلماذا يبقى تنحّيّ واجبًا؟ وما الذي نحميه حين نتنحّى؟"
+},
+{
+  "id": 11,
+  "date": "2026-12-05",
+  "axis": "law",
+  "format": "rounds",
+  "nightTitle": "المعالجة الرقابية: من الردود الورقية إلى الامتثال الفعلي",
+  "question": "ليلة الجولات الأربع في المعالجة الرقابية: من يملك قرار الإغلاق؟ وهل تنفيذ الإجراء يعني انتهاء المشكلة؟ ومن يتحمل المسؤولية؟ وما قرارك لو كنت صاحب القرار الرقابي؟",
+  "askedBy": "الأستاذ عبدالله الحارثي",
+  "window": "من ٤:٥٩ حتى ٧:١٢ مساءً",
+  "refs": [
+    {
+      "law": "اللائحة الموحدة لوحدات المراجعة الداخلية في الأجهزة الحكومية والمؤسسات العامة",
+      "article": 2,
+      "note": " — من أهداف وحدة المراجعة الداخلية: الفقرة (هـ). صدرت اللائحة بقرار مجلس الوزراء رقم (129) وتاريخ 6/4/1428هـ. نقلتُ نص الهدف من نسخة منشورة على منصة قانونية، ولم أطّلع على نص اللائحة كاملًا في مصدر رسمي.",
+      "text": "سلامة أنظمة الرقابة الداخلية وفاعليتها.",
+      "url": "https://qanoniah.com/File/ePDyp5O1mY7qB6qnjNbvx6ABV-اللائحة-الموحدة-لوحدات-المراجعة-الداخلية-في-الأجهزة-الحكومية-والمؤسسات-العامة",
+      "src": "منصة قانونية (نسخة غير رسمية)",
+      "btn": "نص اللائحة"
+    },
+    {
+      "law": "دليل الإجراءات لأعمال المراجعة الداخلية بوزارة التعليم",
+      "label": "إثبات المعالجة قبل الإغلاق",
+      "note": " — استند إليه المشرف في نتيجة الجولة الأولى، ولم أطّلع على نصه."
+    },
+    {
+      "law": "نظام الانضباط الوظيفي",
+      "label": "المساءلة بحسب الاختصاص وثبوت التقصير",
+      "note": " — استند إليه المشرف في نتيجتي الجولتين الثانية والثالثة، ومعه اللائحة التنفيذية للموارد البشرية ولائحة نظام الانضباط الوظيفي، ولم تُذكر أرقام مواد بعينها."
+    }
+  ],
+  "intro": {
+    "by": "الأستاذ عبدالله الحارثي",
+    "time": "4:17 – 4:24 م",
+    "text": "ابسط لكم الطريقة\nسنطرح كل قضية عبر أربع جولات متتابعة، مدة كل جولة نصف ساعة\n\nعشرون دقيقة لكم للإجابة\nوعشر دقيقة لنا لإخراج النتيجه\n\nزميلي .. زميلتي\nشارك برأيك ناقش زملاءك\nواستدل بما لديك من معرفة وخبرة\n\nوفي الختام نعرض الإجابة المناسبة والمستندات النظامية\n\nلسنا في اختبار للحفظ\nبل في مساحة لاختبار الفكر القيادي وصناعة القرار"
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "title": "من يملك قرار الإغلاق؟",
+      "time": "4:59 م",
+      "resTime": "5:28 م",
+      "case": "أصدرت جهة رقابية ملاحظة على إدارة تعليم ، فردت الإدارة بخطاب رسمي أكدت فيه معالجة الملاحظة ، لكنها لم ترفق أي قرار تصحيحي أو مستند يثبت التنفيذ.",
+      "ask": "هل يحق للجهة الرقابية إغلاق الملاحظة بناءً على خطاب الإدارة وحده؟\nأم يجب أن تطلب أدلة تثبت المعالجة؟",
+      "options": [
+        {
+          "k": "أ",
+          "t": "نعم، يكفي الرد الرسمي ما دام يتضمن إفادة بالمعالجة."
+        },
+        {
+          "k": "ب",
+          "t": "لا، لا بد من أدلة تثبت تنفيذ المعالجة."
+        },
+        {
+          "k": "ج",
+          "t": "يعود الأمر إلى تقدير الجهة الرقابية دون اشتراط أدلة."
+        }
+      ],
+      "correct": "ب",
+      "required": "اختر إجابتك واذكر مبررك في سطرين.",
+      "thread": [
+        {
+          "by": "الأستاذ حمدان الجغثمي",
+          "time": "5:11 م",
+          "kind": "ray",
+          "text": "الاجابة لابد من اثبات تنفيذ المعالجه لان الجهةالرقابية في خطابها المعتاد لابد من رد فيه تنفيذ المعالجه مع الاثبات وطريقة المعالجة حتى لاتتكرر مرة أخرى",
+          "nod": "سأله المشرف: «قصدك ب» ثم قال: «احسنت»."
+        },
+        {
+          "by": "الأستاذة سهام الشهري",
+          "time": "5:18 م",
+          "kind": "ray",
+          "text": "الاجابة ب\nلايكفي مجرد إفادة الإدارة بمعالجة الملاحظة بل يجب التحقق من تنفيذ الإجراءات التصحيحية بمستندات وأدلة موثقة لضمان فاعلية المعالجة وصحة إغلاق الملاحظة رقابياً.",
+          "pick": "ب"
+        },
+        {
+          "by": "الأستاذ حمدان الجغثمي",
+          "time": "5:20 م",
+          "kind": "idafa",
+          "text": "هدف الجهة الرقابية اساسا هو جودة التقيد بالانظمة والتعليمات وليس تصيد الاخطاء\nوبالتالي معالجة الاخطاء بطرق صحيحه ونظامية وعدم تكرارها"
+        },
+        {
+          "by": "الأستاذ سليمان الذبياني",
+          "time": "5:21 م",
+          "kind": "ray",
+          "text": "لابد من الرد على الملاحظات مدعما بالمستندات المؤيدة"
+        },
+        {
+          "by": "أبو مصعب",
+          "time": "5:27 م",
+          "kind": "ray",
+          "text": "لا\nلابد من ادلة تثبت المعالجة"
+        }
+      ],
+      "result": {
+        "text": "لا يكفي خطاب الإدارة المتضمن إفادة بالمعالجة ، بل يجب تقديم أدلة تثبت تنفيذ الإجراءات التصحيحية.",
+        "parts": [
+          {
+            "h": "المبرر",
+            "t": "الإدارة مسؤولة عن المعالجة وإثباتها ، والجهة الرقابية مسؤولة عن التحقق قبل اعتماد الإغلاق."
+          },
+          {
+            "h": "المستند النظامي",
+            "t": "اللائحة الموحدة لوحدات المراجعة الداخلية ، ودليل الإجراءات لأعمال المراجعة الداخلية بوزارة التعليم."
+          }
+        ],
+        "rule": "الإغلاق بالإثبات لا بالإفادة."
+      }
+    },
+    {
+      "n": 2,
+      "title": "هل تنفيذ الإجراء يعني انتهاء المشكلة؟",
+      "time": "5:30 م",
+      "resTime": "6:18 م",
+      "case": "أصدرت إدارة تعليم قراراً بتصحيح أوضاع الموظفين المكلفين بأعمال خارج اختصاصاتهم ، وأعادت توزيع المهام وفق الاختصاصات النظامية.\n\nوبعد شهرين ، كشفت المتابعة استمرار تكليف موظفين آخرين بالطريقة نفسها.",
+      "ask": "هل تعتبر الإدارة قد عالجت الملاحظة الرقابية السابقة؟",
+      "options": [
+        {
+          "k": "أ",
+          "t": "نعم، لأنها أصدرت قراراً تصحيحياً ونفذته."
+        },
+        {
+          "k": "ب",
+          "t": "لا، لأن تكرار المخالفة يكشف أن المعالجة لم تحقق الفاعلية المطلوبة."
+        },
+        {
+          "k": "ج",
+          "t": "نعم، لأن المخالفة الجديدة لا علاقة لها بالملاحظة السابقة."
+        }
+      ],
+      "correct": "ب",
+      "required": "اختر إجابتك ، ووضح كيف كان يمكن منع تكرار المخالفة.",
+      "pause": "امتدّ وقت هذه الجولة لصلاة المغرب (٥:٤٠ م)، فأُعلنت نتيجتها بعد الصلاة.",
+      "thread": [
+        {
+          "by": "الأستاذ حمدان الجغثمي",
+          "time": "5:33 م",
+          "kind": "ray",
+          "text": "لا : لان تكرارالمخالفة يكشف ان المعالجة لم تحقق الفاعلية .\nكذلك يوضح الامر قصور في تطبيق المعالجة وفاعليتها الامر الذي كرر المخالفة"
+        },
+        {
+          "by": "الأستاذة واجد البعيجي",
+          "time": "5:40 م",
+          "kind": "ray",
+          "text": "ب\nلتكرار المخالفة ذاتها",
+          "pick": "ب"
+        },
+        {
+          "by": "الأستاذة سهام الشهري",
+          "time": "5:48 م",
+          "kind": "ray",
+          "text": "الاجابة ب\nلا يكفي تنفيذ الإجراء التصحيحي بل يجب التأكد من فاعليته واستدامة أثره فتكرار المخالفة يكشف قصور المعالجة.",
+          "pick": "ب"
+        },
+        {
+          "by": "الأستاذ سالم آل مريفه",
+          "time": "5:54 م",
+          "kind": "ray",
+          "text": "الاجابة ب",
+          "pick": "ب"
+        }
+      ],
+      "result": {
+        "text": "لا يكفي إصدار قرار تصحيحي وتنفيذه؛ فتكرار المخالفة مع موظفين آخرين يكشف أن المعالجة لم تعالج السبب الجذري ولم تحقق الفاعلية المطلوبة.",
+        "parts": [
+          {
+            "h": "منع التكرار",
+            "t": "وضع ضوابط للتكليف ، وتحديد المسؤوليات ، والتحقق من الالتزام بالمتابعة الدورية."
+          },
+          {
+            "h": "المستند النظامي",
+            "t": "اللائحة الموحدة لوحدات المراجعة الداخلية ، قرار مجلس الوزراء رقم (129) لعام 1428هـ.\nنظام الانضباط الوظيفي."
+          }
+        ],
+        "rule": "العبرة بزوال سبب المخالفة وعدم تكرارها، لا بمجرد تنفيذ الإجراء."
+      }
+    },
+    {
+      "n": 3,
+      "title": "من يتحمل المسؤولية؟",
+      "time": "6:21 م",
+      "resTime": "6:42 م",
+      "case": "تكررت الملاحظة الرقابية بعد ثلاثة أشهر من إفادة الإدارة بمعالجتها.\n\nوتبين أن مدير الإدارة كان على علم بالملاحظة ، لكنه لم يكلف أحداً بمتابعة تنفيذ المعالجة ، ولم يحدد مسؤوليات أو مدد زمنية للتنفيذ.",
+      "ask": "هل يتحمل مدير الإدارة المسؤولية تلقائياً عن تكرار الملاحظة؟",
+      "options": [
+        {
+          "k": "أ",
+          "t": "نعم، المدير مسؤول عن كل ما يحدث داخل إدارته."
+        },
+        {
+          "k": "ب",
+          "t": "لا، لا يمكن مساءلته عن تكرار الملاحظة بأي حال."
+        },
+        {
+          "k": "ج",
+          "t": "يمكن مساءلته متى ثبت اختصاصه وعلمه وقدرته على المعالجة وإخلاله بواجباته ، وتوافرت موجبات المساءلة النظامية."
+        }
+      ],
+      "correct": "ج",
+      "required": "اختر إجابتك ، وبيّن الفرق بين مسؤولية المدير ومسؤولية الموظف المنفذ.",
+      "cheer": {
+        "time": "6:22 م",
+        "text": "إجاباتكم السابقة مسددة بارك الله فيكم"
+      },
+      "thread": [
+        {
+          "by": "الأستاذ سليمان الذبياني",
+          "time": "6:26 م",
+          "kind": "ray",
+          "text": "نعم ، وبخاصة انه كان على علم"
+        },
+        {
+          "by": "الأستاذة واجد البعيجي",
+          "time": "6:27 م",
+          "kind": "ray",
+          "text": "ج\nللاختصاص والعلم وإخلاله بواجباته الوظيفية",
+          "pick": "ج"
+        },
+        {
+          "by": "الأستاذة سهام الشهري",
+          "time": "6:30 م",
+          "kind": "ray",
+          "text": "الاجابة ج\nيسأل المدير متى ثبت علمه بالملاحظة واختصاصه بمتابعتها وقدرته على معالجتها وإخلاله بواجباته بينما يسأل الموظف المنفذ عن تقصيره في تنفيذ الإجراء المكلف به .. يعني كل واحد بحسب دوره.",
+          "pick": "ج"
+        },
+        {
+          "by": "الأستاذة هيفاء الصيعري",
+          "time": "6:33 م",
+          "kind": "ray",
+          "text": "ج\nلأنه لم يكلف ولم يتابع رغم وجود سابقة\nالمدير مسؤول وتكون مساءلته عن اهمال المتابعة والاشراف\n\nوالموظف مسؤول عن سلامة العمل المكلف وتنفيذه وفق المتبع",
+          "pick": "ج"
+        },
+        {
+          "by": "الأستاذ عادل شاه",
+          "time": "6:36 م",
+          "kind": "ray",
+          "text": "ج\nللاختصاص والعلم بالمخالفة",
+          "pick": "ج"
+        }
+      ],
+      "cheer2": {
+        "time": "6:35 م",
+        "text": "اشهد بالله أنكم أساتذة 🌹"
+      },
+      "result": {
+        "text": "لا يُسأل مدير الإدارة تلقائياً عن تكرار الملاحظة ، وإنما متى ثبت علمه بها ، واختصاصه بمعالجتها ، وقدرته على ذلك ، وإخلاله بواجبات المتابعة والإشراف.",
+        "roles": [
+          {
+            "h": "المدير",
+            "t": "مسؤول عن الإشراف والمتابعة."
+          },
+          {
+            "h": "الموظف المنفذ",
+            "t": "مسؤول عن تنفيذ المهمة المكلف بها."
+          },
+          {
+            "h": "صاحب الصلاحية",
+            "t": "مسؤول عن قراراته واعتماداته."
+          }
+        ],
+        "parts": [
+          {
+            "h": "المستند النظامي",
+            "t": "نظام الانضباط الوظيفي ، واللائحة التنفيذية للموارد البشرية ، ولائحة نظام الانضباط الوظيفي."
+          }
+        ],
+        "rule": "كل مسؤول يُحاسب بقدر اختصاصه وما يثبت من تقصيره ، لا بمجرد مسماه الوظيفي."
+      }
+    },
+    {
+      "n": 4,
+      "title": "أنت صاحب القرار الرقابي",
+      "time": "6:43 م",
+      "resTime": "7:10 م",
+      "decision": true,
+      "case": "أنت المسؤول عن متابعة الملاحظات الرقابية في إدارة تعليم.\n\nأمامك ثلاث ملاحظات سبق الرد عليها ، ثم تكررت بعد ثلاثة أشهر ، دون وجود أدلة كافية تثبت زوال أسبابها.",
+      "ask": "لو كنت صاحب القرار، ما الإجراء الذي ستتخذه الآن لضمان معالجة الملاحظات وعدم تكرارها؟",
+      "required": "المطلوب منك تقديم قرار إداري في خمسة أسطر يتضمن",
+      "items": [
+        "الإجراء الفوري لمعالجة الملاحظات.",
+        "تحديد المسؤول عن التنفيذ.",
+        "تحديد المدة الزمنية للمعالجة.",
+        "آلية التحقق من التنفيذ.",
+        "كيفية التأكد من عدم تكرار الخلل."
+      ],
+      "thread": [
+        {
+          "by": "الأستاذة سهام الشهري",
+          "time": "6:53 م",
+          "kind": "khibra",
+          "text": "قراري الاداري:\n1- إعادة فتح الملاحظات الثلاث وإلزام الإدارة بمعالجة أسبابها.\n2- تكليف مديري بالتنفيذ والمتابعة.\n3- تحديد مدة (15) يوم عمل لاستكمال المعالجة.\n4- التحقق من التنفيذ من خلال المستندات والأدلة الفعلية.\n5- متابعة الإجراءات لمدة (3) أشهر للتأكد من عدم تكرار المخالفات.",
+          "nod": "علّق المشرف: «احسنتِ»."
+        },
+        {
+          "by": "الأستاذة هند حسين",
+          "time": "7:07 م",
+          "kind": "khibra",
+          "text": "القرار الإداري:\nيُوجَّه المسؤولون عن الملاحظات بسرعة معالجة أوجه القصور، وتقديم خطة تصحيحية موثقة خلال مدة لا تتجاوز (15) يومًا، مع تحديد مسؤولية التنفيذ لكل ملاحظة.\nتتولى الجهة الرقابية متابعة التنفيذ والتحقق من المعالجة من خلال مراجعة الأدلة والشواهد وزيارة المتابعة عند الحاجة.\nيُعتمد إجراء رقابي دوري لقياس الالتزام، مع المساءلة عن أي تكرار للملاحظات؛ لضمان استدامة المعالجة وعدم تكرار الخلل"
+        }
+      ],
+      "result": {
+        "head": "القرار الإداري المقترح",
+        "list": [
+          "إعادة فتح الملاحظات الثلاث أو استكمال متابعتها وفق الإجراءات الرقابية المعتمدة.",
+          "تكليف الإدارات المختصة بتشخيص الأسباب الجذرية لكل ملاحظة.",
+          "إعداد خطة معالجة تتضمن الإجراءات التصحيحية والوقائية، وتحديد المسؤوليات والصلاحيات.",
+          "تحديد مدة زمنية للتنفيذ، ومؤشرات أداء قابلة للقياس.",
+          "إلزام الإدارات بتقديم مستندات وأدلة فعلية وموثقة تثبت التنفيذ.",
+          "إجراء مراجعة لاحقة لاختبار فاعلية المعالجة والتأكد من عدم تكرار المخالفات.",
+          "تصعيد حالات عدم التنفيذ وفق مسارات الحوكمة والرقابة الداخلية."
+        ],
+        "elemsHead": "عناصر القرار الصحيح",
+        "elems": [
+          "تشخيص السبب الجذري.",
+          "تحديد الإجراء التصحيحي والوقائي.",
+          "تحديد المسؤوليات والصلاحيات.",
+          "وضع مدة زمنية ومؤشرات قياس.",
+          "توثيق أدلة التنفيذ.",
+          "اختبار فاعلية المعالجة.",
+          "التصعيد عند عدم التنفيذ."
+        ],
+        "rule": "لا يكفي أن تعالج الإدارة الخطأ ، بل يجب أن تثبت أنها عالجت سببه ومنعت تكراره."
+      }
+    }
+  ],
+  "closing": {
+    "by": "الأستاذ عبدالله الحارثي",
+    "time": "7:12 م",
+    "text": "حصيلة لقاء الليلة\n\nهدفنا\nترسيخ مفهوم المعالجة الرقابية الفاعلة ، والانتقال من الردود الورقية إلى الامتثال الفعلي.\n\nناقشنا\nإثبات المعالجة قبل إغلاق الملاحظة.\nفاعلية الإجراء ومنع تكرار المخالفة.\nتحديد المسؤولية والمساءلة.\nصناعة قرار رقابي يضمن التصحيح والمتابعة.\n\nمكتسباتنا\nلا إغلاق بلا إثبات.\nلا معالجة فاعلة دون إزالة السبب الجذري.\nلا مساءلة بلا اختصاص وثبوت تقصير.\nلا ضمان للامتثال دون متابعة وتحقق.\n\nالخلاصة\nإغلاق الملاحظة ليس غاية بحد ذاته ، بل الغاية معالجة الخلل ، وإزالة أسبابه ، وضمان عدم تكراره.",
+    "thanks": "شكرا لكم بمداد السماء على تفاعلكم الغير مستغرب"
+  },
+  "thread": [],
+  "summary": [
+    "خطاب الإدارة بأنها عالجت الملاحظة إفادةٌ لا إثبات؛ فلا تُغلق الملاحظة إلا بأدلة تثبت تنفيذ الإجراءات التصحيحية.",
+    "تنفيذ القرار التصحيحي لا يعني انتهاء المشكلة؛ فإن تكررت المخالفة فالمعالجة لم تبلغ السبب الجذري.",
+    "لا يُسأل المدير تلقائيًا بمسماه، وإنما متى ثبت علمه واختصاصه وقدرته وإخلاله بواجب المتابعة والإشراف.",
+    "لكلٍّ مسؤوليته: المدير عن الإشراف والمتابعة، والموظف المنفذ عن تنفيذ ما كُلّف به، وصاحب الصلاحية عن قراراته واعتماداته.",
+    "القرار الرقابي الصحيح يشخّص السبب، ويحدد المسؤول والمدة ومؤشرات القياس، ويطلب الأدلة، ويختبر الفاعلية لاحقًا، ويصعّد عند عدم التنفيذ."
+  ],
+  "apply": [
+    "حين تردّ على ملاحظة رقابية فأرفق قرار المعالجة ومستندات تنفيذها، ولا تكتفِ بخطاب الإفادة.",
+    "قبل أن تعدّ الملاحظة منتهية، اسأل: ما سببها؟ وهل زال؟ وما الذي يمنع عودتها؟",
+    "إن كنت مديرًا فاجعل لكل ملاحظة مكلّفًا بمتابعتها ومدة لتنفيذها، فهذا أول ما يُسأل عنه المدير.",
+    "حدّد موعدًا لمراجعة لاحقة بعد المعالجة بأشهر، لتتحقق من بقاء أثرها."
+  ],
+  "reflect": "كم ملاحظةً أُغلقت عندنا بخطابٍ أنيق، وبقي سببها يعمل في صمت؟"
 }
 ];
 
@@ -1634,7 +2053,8 @@ const AXES = {
 const ORDER = ["law","hr","eval","guide","lead"];
 const KINDS = { sanad:"رأي بسند", ray:"رأي", khibra:"خبرة ميدانية", sual:"استفسار", idafa:"إضافة", tasheeh:"تصويب", ishraf:"توجيه المشرف" };
 const refsOf = t => t.refs ? t.refs : (t.ref ? [t.ref] : []);
-const allThread = s => [...s.thread, ...((s.side&&s.side.thread)||[])];
+const allThread = s => [...s.thread, ...((s.side&&s.side.thread)||[]), ...((s.rounds||[]).flatMap(r=>r.thread))];
+const ORDW=["الأولى","الثانية","الثالثة","الرابعة","الخامسة"];
 const CHARTER = [
   "لسنا هنا لنُثبت أن أحدًا هو الأعلم، بل لنتعلّم جميعًا ما لم نكن نعلم.",
   "لسنا في سباقٍ مع الوقت لنكون أول المجاوبين، بل في رحلة بحث لنكون أقرب إلى الصواب.",
@@ -1726,11 +2146,11 @@ function vHome(){
 }
 
 function card(s){
-  const a=AXES[s.axis]; const uniq=[...new Map(s.thread.map(t=>[whoKey(t),t])).values()];
+  const a=AXES[s.axis]; const th=allThread(s); const uniq=[...new Map(th.map(t=>[whoKey(t),t])).values()];
   return `<a class="sc" href="#s-${s.id}">
-    <div class="meta">${axisChip(s.axis)}<span>اللقاء ${AR(s.id)}</span><span>${esc(fullDate(s.date))}</span>${s.demo?`<span class="chip demo-tag">مثال توضيحي</span>`:""}</div>
+    <div class="meta">${axisChip(s.axis)}<span>اللقاء ${AR(s.id)}</span><span>${esc(fullDate(s.date))}</span>${s.rounds?`<span class="chip rchip">${AR(s.rounds.length)} جولات</span>`:""}${s.demo?`<span class="chip demo-tag">مثال توضيحي</span>`:""}</div>
     <div class="q">${esc(s.question)}</div>
-    <div class="foot"><span class="avs">${uniq.slice(0,5).map(t=>av(t)).join("")}</span><span>${AR(s.thread.length)} إسهامات — ${AR(s.thread.filter(t=>refsOf(t).length).length)} بسند</span></div>
+    <div class="foot"><span class="avs">${uniq.slice(0,5).map(t=>av(t)).join("")}</span><span>${AR(th.length)} إسهامات — ${s.rounds?`${AR(uniq.length)} مشاركين`:`${AR(th.filter(t=>refsOf(t).length).length)} بسند`}</span></div>
   </a>`;
 }
 
@@ -1753,10 +2173,67 @@ function threadHTML(list){ return `<div class="thread">${list.map(t=>`
     <div class="ct ${t.reply?"reply":""}">${av(t)}<div class="bub">
       <div class="who"><b>${esc(whoName(t))}</b><span class="chip k-${t.kind||"idafa"}">${KINDS[t.kind]||"إضافة"}</span><span class="tm">${esc(AR(t.time||""))}</span></div>
       ${t.re?`<div class="re">ردًّا على ${esc(t.re)}</div>`:""}
+      ${t.pick?`<span class="pick">اختار <b>${esc(t.pick)}</b></span>`:""}
       <p>${esc(t.text)}</p>
       ${refsOf(t).map(r=>r.url?`<a class="cite" href="${esc(r.url)}" target="_blank" rel="noopener">§ ${refLine(r)} ↗</a>`:`<span class="cite">§ ${refLine(r)}</span>`).join("")}
       ${t.check?`<div class="check"><b>ملاحظة تحقق:</b> ${esc(t.check)}</div>`:""}
+      ${t.nod?`<div class="nod">${esc(t.nod)}</div>`:""}
     </div></div>`).join("")}</div>`; }
+
+/* ============ ليلة الجولات ============ */
+function trackHTML(s){
+  return `<div class="track" aria-label="مسار الليلة">${s.rounds.map(r=>`<a class="seg" href="javascript:void(0)" onclick="document.getElementById('r-${s.id}-${r.n}').scrollIntoView({behavior:'smooth'})">
+    <div class="bars"><i class="a"></i><i class="b"></i></div>
+    <b>${AR(r.n)}</b><small>${esc(r.title)}</small><em>${esc(AR(r.time))}</em></a>`).join("")}</div>
+    <div class="trk-key"><span><i class="a"></i>عشرون دقيقة للإجابة</span><span><i class="b"></i>عشر دقائق للنتيجة</span></div>`;
+}
+function tallyHTML(r){
+  if(!r.options) return "";
+  const c={}; r.thread.forEach(t=>{ if(t.pick) c[t.pick]=(c[t.pick]||0)+1; });
+  const tot=Object.values(c).reduce((a,b)=>a+b,0); if(tot<2) return "";
+  return `<div class="tally"><div class="tl">اختيارات من صرّح بالحرف (${AR(tot)})</div>${r.options.map(o=>`<div class="tr ${o.k===r.correct?"ok":""}"><b>${esc(o.k)}</b><span class="bar"><i style="width:${Math.round((c[o.k]||0)/tot*100)}%"></i></span><em>${AR(c[o.k]||0)}</em></div>`).join("")}</div>`;
+}
+function pickOpt(b){
+  const box=b.closest(".opts"); if(box.classList.contains("done")) return;
+  box.classList.add("done"); const ok=b.dataset.k===box.dataset.c;
+  b.classList.add(ok?"right":"wrong");
+  box.querySelector(`[data-k="${box.dataset.c}"]`).classList.add("right");
+  const m=box.nextElementSibling; m.textContent= ok?"أحسنت — اخترتَ ما اعتمدته النتيجة.":`النتيجة المعتمدة (${box.dataset.c})، وتجد مبررها في «العشر دقائق» أدناه.`; m.className="quizmsg "+(ok?"ok":"no");
+}
+function roundHTML(s,r,forPrint){
+  const res=r.result;
+  return `<section class="rnd" id="r-${s.id}-${r.n}">
+  <div class="rh"><div class="rn"><small>الجولة</small><b>${AR(r.n)}</b></div><div class="rt"><div class="rk">الجولة ${ORDW[r.n-1]} — ${esc(AR(r.time))}</div><h4>${esc(r.title)}</h4></div></div>
+  <div class="rbody">
+  <div class="case"><span class="lb">${r.decision?"الموقف":"القضية"}</span><p>${esc(r.case)}</p></div>
+  <div class="ask"><span class="lb">السؤال</span><p>${esc(r.ask)}</p></div>
+  ${r.options?`${forPrint?"":`<div class="tryme">اختبر نفسك قبل أن تقرأ الإجابات:</div>`}<div class="opts ${forPrint?"done":""}" data-c="${esc(r.correct)}">${r.options.map(o=>`<button class="opt ${forPrint&&o.k===r.correct?"right":""}" data-k="${esc(o.k)}" onclick="pickOpt(this)"><b>${esc(o.k)}</b><span>${esc(o.t)}</span></button>`).join("")}</div><div class="quizmsg"></div>`:""}
+  <div class="req"><b>المطلوب</b><span>${esc(r.required)}</span></div>
+  ${r.items?`<ol class="dec">${r.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}
+  ${r.cheer?`<div class="cheer"><b>${esc(s.askedBy)}</b> ${esc(r.cheer.text)} <em>${esc(AR(r.cheer.time))}</em></div>`:""}
+  <div class="phase"><span class="pi a">٢٠</span><div><b>العشرون دقيقة</b><small>إجابات المشاركين</small></div></div>
+  ${tallyHTML(r)}
+  ${threadHTML(r.thread)}
+  ${r.cheer2?`<div class="cheer"><b>${esc(s.askedBy)}</b> ${esc(r.cheer2.text)} <em>${esc(AR(r.cheer2.time))}</em></div>`:""}
+  ${r.pause?`<div class="pause">${esc(r.pause)}</div>`:""}
+  <div class="phase"><span class="pi b">١٠</span><div><b>العشر دقائق</b><small>النتيجة — ${esc(AR(r.resTime))}</small></div></div>
+  <div class="verdict">
+    ${r.correct?`<div class="vk"><span>الإجابة الصحيحة</span><b>${esc(r.correct)}</b></div>`:`<div class="vh">${esc(res.head)}</div>`}
+    ${res.text?`<p class="vt">${esc(res.text)}</p>`:""}
+    ${res.list?`<ul class="vlist">${res.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    ${res.roles?`<div class="roles">${res.roles.map(x=>`<div><b>${esc(x.h)}</b><span>${esc(x.t)}</span></div>`).join("")}</div>`:""}
+    ${(res.parts||[]).map(x=>`<div class="vp"><b>${esc(x.h)}</b><p>${esc(x.t)}</p></div>`).join("")}
+    ${res.elems?`<div class="vp"><b>${esc(res.elemsHead)}</b><div class="elems">${res.elems.map((x,i)=>`<span><i>${AR(i+1)}</i>${esc(x)}</span>`).join("")}</div></div>`:""}
+    <div class="rule"><small>القاعدة</small>${esc(res.rule)}</div>
+  </div>
+  </div></section>`;
+}
+function roundsHTML(s,forPrint){
+  return `${s.intro?`<div class="blk"><div class="note-m"><b>طريقة الليلة — ${esc(s.intro.by)} (${esc(AR(s.intro.time))})</b><p>${esc(s.intro.text)}</p></div></div>`:""}
+  ${s.rounds.map(r=>roundHTML(s,r,forPrint)).join("")}
+  <div class="blk"><h3><i>↗</i>سُلَّم الليلة</h3><div class="ladder">${s.rounds.map(r=>`<div class="st" style="--i:${r.n-1}"><span>${AR(r.n)}</span><p>${esc(r.result.rule)}</p></div>`).join("")}</div></div>
+  ${s.closing?`<div class="blk"><div class="answer"><div class="al">حصيلة الليلة</div><div class="ab">${esc(s.closing.by)} — ${esc(AR(s.closing.time))}</div><p>${esc(s.closing.text)}</p>${s.closing.thanks?`<div class="thx">«${esc(s.closing.thanks)}»</div>`:""}</div></div>`:""}`;
+}
 function sessionHTML(s, forPrint=false){
   const a=AXES[s.axis];
   return `
@@ -1767,9 +2244,12 @@ function sessionHTML(s, forPrint=false){
       <span class="chip" style="background:${a.s};color:${a.c}"><svg style="width:14px;height:14px"><use href="#${a.icon}"/></svg>${esc(a.name)}</span>
       <span>${esc(fullDate(s.date))}</span>
     </div>
-    <div class="qlabel">الموقف</div>
+    ${s.rounds?`<div class="qlabel">ليلة الجولات ${AR(s.rounds.length)===AR(4)?"الأربع":AR(s.rounds.length)}</div>
+    <div class="q">${esc(s.nightTitle)}</div>
+    <div class="by">أدارها: ${esc(s.askedBy)} — ${esc(s.window)}</div>
+    ${trackHTML(s)}`:`<div class="qlabel">الموقف</div>
     <div class="q">${esc(s.question)}</div>
-    <div class="by">طرحه: ${esc(s.askedBy||"إدارة المجموعة")} — الساعة الخامسة مساءً، والنقاش حتى التاسعة مساءً</div>
+    <div class="by">طرحه: ${esc(s.askedBy||"إدارة المجموعة")} — الساعة الخامسة مساءً، والنقاش حتى التاسعة مساءً</div>`}
     ${forPrint?"":`<div class="actions">
       <button class="btn p" onclick="printOne(${s.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>تحميل PDF</button>
       <button class="btn g" onclick="shareS(${s.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>نسخ الرابط</button>
@@ -1779,8 +2259,8 @@ function sessionHTML(s, forPrint=false){
   ${s.refs&&s.refs.length?`<div class="blk"><h3><i>§</i>السند النظامي</h3><div class="refs">${s.refs.map(r=>`
     <div class="ref"><div class="art"><small>${r.label?"":"المادة"}</small><b>${r.label?"§":AR(r.article)}</b></div><div class="rb"><div class="law">${esc(r.law)}</div><div class="det">${r.label?esc(AR(r.label)):""}${r.para?`الفقرة ${AR(r.para)}`:""}${r.page?` — الصفحة ${AR(r.page)}`:""}${r.note?esc(r.note):""}</div>${r.text?`<blockquote>«${esc(r.text)}»</blockquote>`:""}${r.url?`<a class="srcl" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.btn||"المصدر الرسمي")} ↗</a><span class="srcn">${esc(r.src||"")}</span>`:""}</div></div>`).join("")}</div></div>`:""}
 
-  ${s.note?`<div class="blk"><div class="note-m"><b>${esc(s.note.by)}</b><p>${esc(s.note.text)}</p></div></div>`:""}
-  <div class="blk"><h3><i>${AR(s.thread.length)}</i>خيط النقاش</h3>${threadHTML(s.thread)}</div>
+  ${s.rounds?roundsHTML(s,forPrint):`${s.note?`<div class="blk"><div class="note-m"><b>${esc(s.note.by)}</b><p>${esc(s.note.text)}</p></div></div>`:""}
+  <div class="blk"><h3><i>${AR(s.thread.length)}</i>خيط النقاش</h3>${threadHTML(s.thread)}</div>`}
   ${s.answer?`<div class="blk"><div class="answer"><div class="al">الإجابة المعتمدة</div><div class="ab">${esc(s.answer.by)}${s.answer.time?` — ${esc(AR(s.answer.time))}`:""}</div><p>${esc(s.answer.text)}</p>${s.answer.truncated?`<div class="trunc">يُستكمل نص الإجابة المعتمدة كاملًا من المصدر.</div>`:""}</div></div>`:""}
 
   ${s.summary&&s.summary.length?`<div class="blk"><div class="sum"><h3>

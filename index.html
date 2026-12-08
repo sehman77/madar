@@ -2304,6 +2304,42 @@ const SESSIONS = [
     "ارجع إلى الإصدار الأحدث من الدليل، فالأرقام تغيّرت بين الإصدارين الخامس والسادس."
   ],
   "reflect": "متى كانت آخر مرة ظننتَ المرونةَ صلاحيةً، وهي في الحقيقة مساحةٌ محدودة رسمها غيرك؟"
+},
+{
+  "id": 13,
+  "date": "2026-12-07",
+  "axis": "eval",
+  "format": "rounds",
+  "nightLabel": "ليلة الجولة الواحدة",
+  "nightTitle": "هل أخطأت المدرسة؟ اعتداء أفضى إلى إصابة",
+  "question": "اعتدى طالب على زميله فنُقل إلى المستشفى، واكتفت المدرسة بتسجيل مخالفة سلوكية وحسم درجات وإحالة إلى المرشد الطلابي: هل أدّت واجبها النظامي؟",
+  "askedBy": "الأستاذ عبدالله الحارثي",
+  "window": "من ٤:٥٥ حتى ٥:١٢ مساءً",
+  "refs": [],
+  "thread": [],
+  "rounds": [
+    {
+      "n": 1,
+      "title": "هل أخطأت المدرسة؟",
+      "time": "4:55 م",
+      "case": "تخيّل أنك قائد مدرسة ، واعتدى طالب على زميله داخل المدرسة ، وأصيب الطالب إصابة استدعت نقله إلى المستشفى.\n\nاكتفت المدرسة بتسجيل مخالفة سلوكية ، وحسم درجات من الطالب المعتدي ، وإحالته إلى المرشد الطلابي.",
+      "ask": "هل ترى أن المدرسة أدّت واجبها النظامي بهذه الإجراءات؟\nأم أن خطورة الإصابة تفرض عليها اتخاذ إجراءات أخرى تتجاوز قواعد السلوك والمواظبة؟",
+      "required": "ما القرار الذي كنت ستتخذه لو كنت قائد المدرسة؟ ولماذا؟",
+      "thread": [],
+      "pause": "حُدّد انتهاء الجولة الساعة ٥:١٥ م، ولم تصل إليها مشاركات."
+    }
+  ],
+  "closing": {
+    "label": "ختام الليلة",
+    "by": "الأستاذ عبدالله الحارثي",
+    "time": "5:12 م",
+    "text": "حفاظاً على راحتكم\nنكتفي بما سبق ونوقف الدورة عند هذا الحد\nوما قصّرتوا\nوبيض الله وجيهكم 🌹"
+  },
+  "summary": [
+    "أُعلن إيقاف الدورة قبل نتيجة الجولة الأولى، فبقي سؤالها مفتوحًا بلا إجابة معتمدة.",
+    "محور السؤال: هل تكفي الإجراءات السلوكية داخل المدرسة حين تبلغ الإصابة حدّ النقل إلى المستشفى؟"
+  ],
+  "reflect": "لو كنت قائد هذه المدرسة، فما أول قرار تتخذه بعد خروج الطالب المصاب إلى المستشفى؟"
 }
 ];
 
@@ -2413,7 +2449,7 @@ function vHome(){
 function card(s){
   const a=AXES[s.axis]; const th=allThread(s); const uniq=[...new Map(th.map(t=>[whoKey(t),t])).values()];
   return `<a class="sc" href="#s-${s.id}">
-    <div class="meta">${axisChip(s.axis)}<span>اللقاء ${AR(s.id)}</span><span>${esc(fullDate(s.date))}</span>${s.rounds?`<span class="chip rchip">${AR(s.rounds.length)} جولات</span>`:""}${s.demo?`<span class="chip demo-tag">مثال توضيحي</span>`:""}</div>
+    <div class="meta">${axisChip(s.axis)}<span>اللقاء ${AR(s.id)}</span><span>${esc(fullDate(s.date))}</span>${s.rounds?`<span class="chip rchip">${s.rounds.length===1?"جولة واحدة":AR(s.rounds.length)+" جولات"}</span>`:""}${s.demo?`<span class="chip demo-tag">مثال توضيحي</span>`:""}</div>
     <div class="q">${esc(s.question)}</div>
     <div class="foot"><span class="avs">${uniq.slice(0,5).map(t=>av(t)).join("")}</span><span>${AR(th.length)} إسهامات — ${s.rounds?`${AR(uniq.length)} مشاركين`:`${AR(th.filter(t=>refsOf(t).length).length)} بسند`}</span></div>
   </a>`;
@@ -2466,7 +2502,7 @@ function pickOpt(b){
   const m=box.nextElementSibling; m.textContent= ok?"أحسنت — اخترتَ ما اعتمدته النتيجة.":`النتيجة المعتمدة (${box.dataset.c})، وتجد مبررها في «العشر دقائق» أدناه.`; m.className="quizmsg "+(ok?"ok":"no");
 }
 function roundHTML(s,r,forPrint){
-  const res=r.result;
+  const res=r.result||null;
   return `<section class="rnd" id="r-${s.id}-${r.n}">
   <div class="rh"><div class="rn"><small>الجولة</small><b>${AR(r.n)}</b></div><div class="rt"><div class="rk">الجولة ${ORDW[r.n-1]} — ${esc(AR(r.time))}</div><h4>${esc(r.title)}</h4></div></div>
   <div class="rbody">
@@ -2481,7 +2517,7 @@ function roundHTML(s,r,forPrint){
   ${threadHTML(r.thread)}
   ${r.cheer2?`<div class="cheer"><b>${esc(s.askedBy)}</b> ${esc(r.cheer2.text)} <em>${esc(AR(r.cheer2.time))}</em></div>`:""}
   ${r.pause?`<div class="pause">${esc(r.pause)}</div>`:""}
-  <div class="phase"><span class="pi b">١٠</span><div><b>العشر دقائق</b><small>النتيجة — ${esc(AR(r.resTime))}</small></div></div>
+  ${!res?`<div class="phase"><span class="pi b">١٠</span><div><b>العشر دقائق</b><small>لم تُعلن نتيجة</small></div></div>`:`<div class="phase"><span class="pi b">١٠</span><div><b>العشر دقائق</b><small>النتيجة — ${esc(AR(r.resTime))}</small></div></div>
   <div class="verdict">
     ${res.head?`<div class="vh">${esc(res.head)}</div>`:""}
     ${r.correct?`<div class="vk"><span>الإجابة الصحيحة</span><b>${esc(r.correct)}</b></div>`:""}
@@ -2494,15 +2530,15 @@ function roundHTML(s,r,forPrint){
     ${res.check?`<div class="check"><b>ملاحظة تحقق:</b> ${esc(res.check)}</div>`:""}
     ${res.note?`<div class="pause">${esc(res.note)}</div>`:""}
     ${res.rule?`<div class="rule"><small>القاعدة</small>${esc(res.rule)}</div>`:""}
-  </div>
+  </div>`}
   ${r.after&&r.after.length?`<div class="phase"><span class="pi a">+</span><div><b>بعد النتيجة</b><small>تعقيب</small></div></div>${threadHTML(r.after)}`:""}
   </div></section>`;
 }
 function roundsHTML(s,forPrint){
   return `${s.intro?`<div class="blk"><div class="note-m"><b>طريقة الليلة — ${esc(s.intro.by)} (${esc(AR(s.intro.time))})</b><p>${esc(s.intro.text)}</p></div></div>`:""}
   ${s.rounds.map(r=>roundHTML(s,r,forPrint)).join("")}
-  <div class="blk"><h3><i>↗</i>سُلَّم الليلة</h3><div class="ladder">${s.rounds.map(r=>`<div class="st" style="--i:${r.n-1}"><span>${AR(r.n)}</span><p>${esc(r.result.rule||r.result.head)}</p></div>`).join("")}</div></div>
-  ${s.closing?`<div class="blk"><div class="answer"><div class="al">حصيلة الليلة</div><div class="ab">${esc(s.closing.by)} — ${esc(AR(s.closing.time))}</div><p>${esc(s.closing.text)}</p>${s.closing.thanks?`<div class="thx">«${esc(s.closing.thanks)}»</div>`:""}</div></div>`:""}`;
+  ${s.rounds.some(r=>r.result)?`<div class="blk"><h3><i>↗</i>سُلَّم الليلة</h3><div class="ladder">${s.rounds.filter(r=>r.result).map(r=>`<div class="st" style="--i:${r.n-1}"><span>${AR(r.n)}</span><p>${esc(r.result.rule||r.result.head)}</p></div>`).join("")}</div></div>`:""}
+  ${s.closing?`<div class="blk"><div class="answer"><div class="al">${esc(s.closing.label||"حصيلة الليلة")}</div><div class="ab">${esc(s.closing.by)} — ${esc(AR(s.closing.time))}</div><p>${esc(s.closing.text)}</p>${s.closing.thanks?`<div class="thx">«${esc(s.closing.thanks)}»</div>`:""}</div></div>`:""}`;
 }
 function sessionHTML(s, forPrint=false){
   const a=AXES[s.axis];
@@ -2514,7 +2550,7 @@ function sessionHTML(s, forPrint=false){
       <span class="chip" style="background:${a.s};color:${a.c}"><svg style="width:14px;height:14px"><use href="#${a.icon}"/></svg>${esc(a.name)}</span>
       <span>${esc(fullDate(s.date))}</span>
     </div>
-    ${s.rounds?`<div class="qlabel">ليلة الجولات ${AR(s.rounds.length)===AR(4)?"الأربع":AR(s.rounds.length)}</div>
+    ${s.rounds?`<div class="qlabel">${esc(s.nightLabel||("ليلة الجولات "+(s.rounds.length===4?"الأربع":AR(s.rounds.length))))}</div>
     <div class="q">${esc(s.nightTitle)}</div>
     <div class="by">أدارها: ${esc(s.askedBy)} — ${esc(s.window)}</div>
     ${trackHTML(s)}`:`<div class="qlabel">الموقف</div>
